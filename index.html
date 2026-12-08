@@ -1,501 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b7a4b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12703a">
 <title>Stock Africa</title>
-<meta name="description" content="Stock Africa : achète en ligne, remplis ton panier et commande sur WhatsApp. Vendeurs : gère ton stock depuis ton téléphone.">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7a4b'/%3E%3Ccircle cx='32' cy='22' r='14' fill='%23F77F00'/%3E%3Cpolygon points='12,36 32,27 52,36 32,45' fill='%23fff'/%3E%3Cpolygon points='12,36 32,45 32,58 12,49' fill='%23e3f1ea'/%3E%3Cpolygon points='52,36 32,45 32,58 52,49' fill='%23c4e0d2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--orange:#f77f00;--orange2:#d96d00;--vert:#0b7a4b;--vert2:#085c38;--encre:#10261b;--gris:#5d6f65;--ligne:#dbe5df;--fond:#f6f8f6;--blanc:#fff;--alerte:#b3261e}
+:root{
+  --bg:#f4f5f0; --surface:#ffffff; --fg:#15231a; --muted:#5b6b60; --line:#dde4dc;
+  --brand:#12703a; --brand-ink:#ffffff; --accent:#c85f00; --danger:#b3261e;
+  --warn-bg:#fff1e0; --ok-bg:#e3f3e8; --shadow:0 -6px 24px rgba(20,35,26,.10);
+  --font-d:'Space Grotesk',system-ui,sans-serif; --font-b:'Inter',system-ui,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1a13; --surface:#17261c; --fg:#e9f1ea; --muted:#9db0a2; --line:#27392d;
+  --brand:#3fbf74; --brand-ink:#08140c; --accent:#ff9a3d; --danger:#ff8a80;
+  --warn-bg:#3a2a14; --ok-bg:#16301f; --shadow:0 -6px 24px rgba(0,0,0,.4); color-scheme:dark}}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--encre);min-height:100vh;display:flex;flex-direction:column}
-.logo{display:block}
-button{font-family:inherit}
-button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-
-/* Bande tricolore */
-.drapeau{height:6px;background:linear-gradient(90deg,var(--orange) 0 33.3%,#fff 33.3% 66.6%,var(--vert) 66.6%);border-bottom:1px solid var(--ligne)}
-
-/* Accueil */
-#accueil{flex:1}
-.hero{background:var(--vert);color:#fff;padding:34px 20px 78px;text-align:center;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;left:50%;bottom:-545px;width:600px;height:600px;margin-left:-300px;border-radius:50%;background:var(--orange);opacity:.95}
-.hero>*{position:relative;z-index:1}
-.hero .logo{width:92px;height:92px;margin:0 auto 14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
-.hero h1{margin:0;font-size:34px;letter-spacing:.3px}
-.hero p{margin:10px auto 0;max-width:30ch;font-size:17px;line-height:1.4;opacity:.95}
-.carte-connexion{background:var(--blanc);margin:-22px 16px 0;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(16,38,27,.15);position:relative;z-index:2;max-width:440px;margin-left:auto;margin-right:auto;width:calc(100% - 32px)}
-.google{width:100%;height:50px;border-radius:10px;border:1px solid var(--ligne);background:#fff;font-size:16px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--encre)}
-.sep{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:13px;margin:14px 0}
-.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--ligne)}
-label{font-size:13px;color:var(--gris);display:grid;gap:4px;margin-bottom:10px}
-input{height:44px;border:1px solid var(--ligne);border-radius:8px;padding:0 10px;font-size:16px}
-.principal{width:100%;height:48px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-size:17px;font-weight:700}
-.lien{display:block;margin:10px auto 0;background:none;border:0;color:var(--vert);font-size:15px;font-weight:650;padding:8px}
-.atouts{max-width:440px;margin:22px auto 0;padding:0 16px;display:grid;gap:10px}
-.atout{background:var(--blanc);border:1px solid var(--ligne);border-left:5px solid var(--orange);border-radius:10px;padding:12px 14px}
-.atout:nth-child(2){border-left-color:var(--vert)}
-.atout b{display:block;font-size:16px}
-.atout span{font-size:14px;color:var(--gris)}
-
-/* Application */
-.entete{background:var(--vert);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.entete .logo{width:40px;height:40px}
-.entete h1{margin:0;font-size:20px}
-.entete p{margin:2px 0 0;font-size:13px;opacity:.85}
-.entete .txt{flex:1}
-#quitter,#maBoutique,.bt{background:transparent;border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:8px;padding:8px 12px;font-size:14px}
-#app{flex:1;padding-bottom:84px}
-.stats{display:flex;gap:10px;padding:14px 14px 0}
-.stat{flex:1;background:var(--blanc);border:1px solid var(--ligne);border-top:4px solid var(--orange);border-radius:10px;padding:10px 12px}
-.stat:nth-child(2){border-top-color:var(--vert)}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:12px;color:var(--gris)}
-#msg{margin:12px 14px 0;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
-#msg.ok{display:block;background:#dff3e7;color:#14532d}
-#msg.err{display:block;background:#fde4e2;color:var(--alerte)}
-main{padding:12px 14px}
-.carte{background:var(--blanc);border:1px solid var(--ligne);border-radius:10px;padding:14px;margin-bottom:10px}
-.haut{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.nom{font-size:18px;font-weight:650;margin:0}
-.meta{font-size:13px;color:var(--gris);margin-top:2px}
-.prix{font-weight:700;font-size:17px;white-space:nowrap;color:var(--vert)}
-.stock{margin-top:8px;font-size:14px}
-.stock.bas{color:var(--alerte);font-weight:650}
-.vente{display:flex;align-items:center;gap:8px;margin-top:12px}
-.vente .pm{width:42px;height:42px;font-size:22px;border-radius:8px;border:1px solid var(--ligne);background:var(--fond)}
-.vente .q{min-width:34px;text-align:center;font-size:18px;font-weight:650}
-.vente .vendre{flex:1;height:42px;border:0;border-radius:8px;background:var(--vert);color:#fff;font-size:16px;font-weight:650}
-.vente .vendre:disabled{background:#9db8aa}
-.vide{text-align:center;color:var(--gris);padding:30px 10px}
-#ajouter{position:fixed;bottom:44px;left:14px;right:14px;height:52px;border:0;border-radius:12px;background:var(--orange);color:#fff;font-size:17px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:5}
-dialog{border:0;border-radius:14px;padding:0;width:min(92vw,420px)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-form.grille{padding:18px;display:grid;gap:4px}
-form.grille h2{margin:0 0 8px;font-size:19px}
-.btns{display:flex;gap:10px;margin-top:8px}
-.btns button{flex:1;height:44px;border-radius:8px;font-size:16px;font-weight:650;border:1px solid var(--ligne);background:var(--blanc)}
-.btns .ok{background:var(--vert);color:#fff;border:0}
-#msgAccueil{margin:0 0 12px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
-#msgAccueil.err{display:block;background:#fde4e2;color:var(--alerte)}
-
-/* Grands écrans : contenu centré */
-.stats,main{max-width:720px;margin-left:auto;margin-right:auto}
-#msg{max-width:692px;margin-left:auto;margin-right:auto}
-#ajouter{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 28px);max-width:692px}
-
-/* Pied de page */
-footer{text-align:center;padding:12px 10px;font-size:14px;color:var(--gris);background:var(--blanc);border-top:1px solid var(--ligne);position:relative;z-index:6}
-footer b{color:var(--vert)}
-.act{display:flex;gap:8px;margin-top:10px}.act button{flex:1;height:36px;border:1px solid var(--ligne);background:var(--blanc);border-radius:8px;font-size:14px}.act button:last-child{color:var(--alerte)}
-.wa{display:block;text-align:center;margin-top:12px;height:42px;line-height:42px;border-radius:8px;background:#25d366;color:#fff;font-weight:650;text-decoration:none}
-#lienB{font-size:13px;word-break:break-all;color:var(--gris);margin:4px 0 8px}
-#maBoutique{margin-right:4px}
-#chercher,#cherchePub{display:block;width:calc(100% - 28px);max-width:692px;margin:12px auto 0}.lp{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ligne);font-size:15px}
-.lp .q2{display:flex;align-items:center;gap:8px}.lp button{width:32px;height:32px;border:1px solid var(--ligne);background:var(--fond);border-radius:6px;font-size:18px}
-@media(max-width:480px){#public .entete p{display:none}}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--font-b);
+  padding:0 max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:-.01em}
+.topbar{position:sticky;top:0;z-index:20;color:var(--brand-ink);
+  background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.14) 0 4px,transparent 5px) 0 0/24px 24px,radial-gradient(circle at 0 0,rgba(255,154,61,.35) 0 3px,transparent 4px) 0 0/24px 24px,var(--brand);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 12px}
+.topbar h1{font-size:20px}
+.topbar p{margin:0;font-size:12px;opacity:.9}
+main{padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.note{background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-size:13px}
+.err{background:#fde7e5;color:#7a1c16;border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+select{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:8px;color:#fff;font-family:var(--font-d);font-weight:700;font-size:13px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px)}
+.item .meta{padding:10px;display:flex;flex-direction:column;gap:2px}
+.item .name{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.price{font-family:var(--font-d);font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ok-bg);color:var(--brand)}
+.btn{border:0;border-radius:10px;padding:13px 16px;font-weight:600;background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{padding:8px 12px;font-size:14px}
+.btn.full{width:100%}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input,.field textarea,.field select{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--font-d);font-size:20px;margin-top:2px;overflow-wrap:anywhere}
+.hero-stat{background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:16px}
+.hero-stat b{display:block;font-family:var(--font-d);font-size:28px;margin:2px 0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--shadow);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tab{background:none;border:0;padding:8px 4px;border-radius:10px;font-weight:600;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--brand);background:var(--ok-bg)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:20px;margin-bottom:4px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:18px;font-weight:700}
+.qty b{min-width:26px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;z-index:60;max-width:90%;text-align:center}
+.empty{text-align:center;color:var(--muted);padding:24px 12px}
+.order{padding:10px 0;border-top:1px solid var(--line)}
+.order:first-child{border-top:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:10px;border-radius:8px;font-size:12px}
 </style>
 </head>
 <body>
-<div class="drapeau"></div>
-
-<!-- LOGO réutilisable : un soleil qui se lève sur une caisse de marchandises -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="16" fill="#0b7a4b"/>
-    <circle cx="32" cy="22" r="14" fill="#F77F00"/>
-    <path d="M32 2v5M13 9l3.5 3.5M51 9l-3.5 3.5M4 22h5M55 22h5" stroke="#F77F00" stroke-width="3" stroke-linecap="round"/>
-    <polygon points="12,36 32,27 52,36 32,45" fill="#fff"/>
-    <polygon points="12,36 32,45 32,58 12,49" fill="#e3f1ea"/>
-    <polygon points="52,36 32,45 32,58 52,49" fill="#c4e0d2"/>
-    <path d="M24 40l8 4 8-4" stroke="#0b7a4b" stroke-width="2" fill="none" stroke-linecap="round"/>
-  </symbol>
-</svg>
-
-<!-- ACCUEIL (visible quand on n'est pas connecté) -->
-<section id="accueil" hidden>
-  <div class="hero">
-    <svg class="logo" role="img" aria-label="Logo Stock Africa"><use href="#logo"/></svg>
-    <h1>Stock Africa</h1>
-    <p>Vends vite. Suis ton stock. Gère ta boutique depuis ton téléphone.</p>
-  </div>
-  <div class="carte-connexion">
-    <div id="msgAccueil"></div>
-    <button class="google" id="google" type="button">
-      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-      Continuer avec Google
-    </button>
-    <div class="sep">ou avec ton email</div>
-    <form id="formConnexion">
-      <label>Email<input name="email" type="email" autocomplete="email" required></label>
-      <label>Mot de passe (6 caractères minimum)<input name="mdp" type="password" autocomplete="current-password" minlength="6" required></label>
-      <button class="principal" type="submit">Se connecter</button>
-      <button class="lien" type="button" id="creer">Créer mon compte</button>
-      <button class="lien" type="button" id="retour">← Retour à la boutique</button>
-    </form>
-  </div>
-  <div class="atouts">
-    <div class="atout"><b>Ventes en un geste</b><span>Choisis la quantité, appuie sur Vendre. Le stock baisse tout seul.</span></div>
-    <div class="atout"><b>Ta boutique, rien qu'à toi</b><span>Personne d'autre ne voit tes produits, tes prix ni tes ventes.</span></div>
-    <div class="atout"><b>Alerte stock bas</b><span>Tu vois tout de suite ce qui va bientôt manquer.</span></div>
-  </div>
-  <div style="height:26px"></div>
-</section>
-
-<!-- APPLICATION (visible quand on est connecté) -->
-<div id="app" hidden>
-  <div class="entete">
-    <svg class="logo" role="img" aria-label="Logo Stock Africa"><use href="#logo"/></svg>
-    <div class="txt"><h1>Stock Africa</h1><p>Vends vite, suis ton stock</p></div>
-    <button id="voirBoutique" class="bt">Boutique</button>
-    <button id="maBoutique">Ma boutique</button>
-    <button id="quitter">Quitter</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="nbProduits">0</b><span>produits</span></div>
-    <div class="stat"><b id="ventesJour">0</b><span>vendu aujourd'hui (FCFA)</span></div>
-    <div class="stat"><b id="gainJour">0</b><span>gain aujourd'hui (FCFA)</span></div>
-  </div>
-  <div id="msg"></div>
-  <input id="chercher" type="search" placeholder="Chercher un produit…" aria-label="Chercher un produit">
-  <main id="liste"><div class="vide">Chargement…</div></main>
-  <button id="ajouter">Ajouter un produit</button>
+<header class="topbar"><h1>Stock Africa</h1><p>La place de marché des vendeurs africains</p></header>
+<main id="view"></main>
+<div class="dock">
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-act="tab" data-id="acheter"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg>Acheter</button>
+    <button class="tab" data-act="tab" data-id="vendre"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Vendre</button>
+    <button class="tab" data-act="tab" data-id="espace"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mon espace</button>
+  </nav>
 </div>
-
-<section id="public">
-  <div class="entete"><svg class="logo" role="img" aria-label="Logo"><use href="#logo"/></svg>
-    <div class="txt"><h1 id="pubNom">Stock Africa</h1><p>Achète en ligne, commande sur WhatsApp</p></div>
-    <button id="installer" class="bt" hidden>Installer</button>
-    <button id="vendre" class="bt">Vendre</button>
-    <button id="panierBtn" class="bt" aria-label="Panier">🛒 <span id="nbPanier">0</span></button></div>
-  <input id="cherchePub" type="search" placeholder="Chercher un produit ou une boutique…" aria-label="Chercher">
-  <main id="pubListe"><div class="vide">Chargement…</div></main>
-</section>
-
-<dialog id="dlgPanier">
-  <div class="grille" style="padding:18px"><h2>Mon panier</h2><div id="panierListe"></div>
-    <div class="btns"><button type="button" id="viderP">Vider</button><button type="button" id="fermerP">Fermer</button></div></div>
-</dialog>
-
-<dialog id="dlgB">
-  <form id="formB" class="grille" method="dialog">
-    <h2>Ma boutique publique</h2>
-    <label>Nom de la boutique<input name="nom" required></label>
-    <label>Numéro WhatsApp (avec indicatif, ex. 22507000000)<input name="whatsapp" inputmode="numeric" required></label>
-    <div id="lienB"></div>
-    <div class="btns"><button type="button" id="copier">Copier le lien</button><button type="button" id="fermerB">Fermer</button></div>
-    <div class="btns"><button class="ok" type="submit">Enregistrer</button></div>
-  </form>
-</dialog>
-
-<dialog id="dlg">
-  <form id="form" class="grille" method="dialog">
-    <h2 id="titreP">Nouveau produit</h2>
-    <input type="hidden" name="pid">
-    <label>Nom<input name="nom" required></label>
-    <label>Prix d'achat (FCFA)<input name="prixAchat" type="number" min="0" inputmode="numeric" required></label>
-    <label>Prix de vente (FCFA)<input name="prixVente" type="number" min="0" inputmode="numeric" required></label>
-    <label>Quantité en stock<input name="quantite" type="number" min="0" inputmode="numeric" required></label>
-    <label>Unité (sac, bidon, kg…)<input name="unite" required></label>
-    <label>Catégorie<input name="categorie" value="Alimentaire" required></label>
-    <label>Fournisseur<input name="fournisseur"></label>
-    <label>Description<input name="description"></label>
-    <div class="btns"><button type="button" id="annuler">Annuler</button><button class="ok" type="submit">Enregistrer</button></div>
-  </form>
-</dialog>
-
-<footer>Chérété béni</footer>
+<div id="layer"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc, getDoc, getDocs, doc, runTransaction, serverTimestamp, query, where, limit }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-         signInWithPopup, signInWithRedirect, GoogleAuthProvider, signOut }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-// Configuration Firebase du projet stockpro-afrique
 const firebaseConfig = {
-  apiKey: "AIzaSyAG_U5rSJ5kTEMLYt-SjQYppkg0tq-iV7Y",  authDomain: "stockpro-afrique.firebaseapp.com",
+  apiKey: "AIzaSyAG_U5rSJ5kTEMLYt-SjQYppkg0tq-iV7Y",
+  authDomain: "stockpro-afrique.firebaseapp.com",
   projectId: "stockpro-afrique",
   storageBucket: "stockpro-afrique.firebasestorage.app",
   messagingSenderId: "741363254673",
   appId: "1:741363254673:web:5e03ab784f48225b1a0630"
 };
 
-const fb = initializeApp(firebaseConfig);
-const db = getFirestore(fb);
-const auth = getAuth(fb);
-const $ = id => document.getElementById(id);
-const fmt = n => Number(n || 0).toLocaleString("fr-FR");
-const qty = {};
-let uid = null, abonnements = [];
-let connexion = false, infoB = {}, catalogue = [], panier = {};
-const boutiqueId = new URLSearchParams(location.search).get("b");
+const COMMISSION = 8; // pourcentage prélevé sur chaque vente
+const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
+const PAYS={'Côte d’Ivoire':'FCFA','Sénégal':'FCFA','Cameroun':'FCFA','Mali':'FCFA','Burkina Faso':'FCFA','Bénin':'FCFA','Togo':'FCFA','Nigeria':'NGN','Ghana':'GHS','Kenya':'KES','Afrique du Sud':'ZAR','Maroc':'MAD'};
+const TAUX={FCFA:1,NGN:0.4,GHS:50,KES:4.5,ZAR:33,MAD:60}; // taux d'exemple, pour l'estimation du revenu seulement
+const CATS=['Mode et wax','Alimentation','Beauté','Électronique','Maison','Artisanat','Agriculture'];
+const HUE={'Mode et wax':18,'Alimentation':42,'Beauté':330,'Électronique':215,'Maison':160,'Artisanat':28,'Agriculture':100};
+const MODES=['Orange Money','MTN MoMo','Wave','M-Pesa','Carte bancaire'];
 
-function message(texte, type){
-  const m = $("msg"); m.textContent = texte; m.className = type;
-  clearTimeout(message.t); message.t = setTimeout(() => m.className = "", 4000);
-}
-function messageAccueil(texte){
-  const m = $("msgAccueil"); m.textContent = texte; m.className = "err";
-}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(n,c)=>Math.round(n).toLocaleString('fr-FR')+' '+c;
+const fcfa=n=>money(n,'FCFA');
+const toFcfa=(n,c)=>n*(TAUX[c]||1);
+const int=v=>Math.max(0,parseInt(String(v).replace(/\D/g,''),10)||0);
+const ms=o=>o.createdAt&&o.createdAt.toMillis?o.createdAt.toMillis():Date.now();
 
-/* ---------- Connexion ---------- */
-$("google").onclick = async () => {
-  const p = new GoogleAuthProvider();
-  try{ await signInWithPopup(auth, p); }
-  catch(err){
-    if(err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment"){
-      try{ await signInWithRedirect(auth, p); return; }catch(e){}
-    }
-    if(err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request")
-      messageAccueil("Connexion Google impossible. Réessaie ou utilise ton email.");
+let tab='acheter', q='', cat='Tous', pays='Tous', sel=null, qty=1, mode=MODES[0], authMode='in', pendingDel=null;
+let user=null, admin=false, P=[], BUY=[], SALES=[], ALL=[], errMsg='', ready=false;
+let F=null, db=null, auth=null, unsubs=[];
+
+function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+function openSheet(h){$('#layer').innerHTML='<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true">'+h+'</div></div>'}
+function closeSheet(){$('#layer').innerHTML=''}
+const tile=p=>'<div class="thumb" style="background-color:hsl('+(HUE[p.cat]||150)+' 45% 36%)">'+esc(p.cat)+'</div>';
+function fail(e){console.error(e);const c=e&&e.code?e.code:'erreur';errMsg=(FR[c]||'Une erreur est survenue.')+' ('+c+')';render()}
+const FR={
+ 'auth/invalid-credential':'Email ou mot de passe incorrect.','auth/wrong-password':'Email ou mot de passe incorrect.','auth/user-not-found':'Email ou mot de passe incorrect.',
+ 'auth/email-already-in-use':'Cet email a déjà un compte. Connectez-vous.','auth/weak-password':'Mot de passe trop court : 6 caractères minimum.',
+ 'auth/invalid-email':'Adresse email invalide.','auth/network-request-failed':'Pas de connexion internet.','auth/operation-not-allowed':'La connexion par email n’est pas activée dans Firebase (Authentication > Sign-in method).',
+ 'auth/unauthorized-domain':'Ce site n’est pas autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).','auth/too-many-requests':'Trop d’essais. Réessayez dans quelques minutes.',
+ 'permission-denied':'Accès refusé par les règles Firestore. Vérifiez qu’elles sont publiées.','unavailable':'Service indisponible. Vérifiez votre connexion.'
+};
+
+async function init(){
+  try{
+    const [A,Au,Fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
+    F={...Au,...Fs};
+    const app=A.initializeApp(firebaseConfig);
+    auth=Au.getAuth(app);db=Fs.getFirestore(app);
+    F.onSnapshot(F.query(F.collection(db,'produits'),F.orderBy('createdAt','desc')),
+      s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;errMsg='';render()},fail);
+    F.onAuthStateChanged(auth,onUser);
+  }catch(e){ready=true;fail(e)}
+}
+async function onUser(u){
+  unsubs.forEach(f=>f());unsubs=[];user=u;admin=false;BUY=[];SALES=[];ALL=[];
+  if(u){
+    try{admin=(await F.getDoc(F.doc(db,'admins',u.uid))).exists()}catch(e){admin=false}
+    const sub=(qy,set)=>unsubs.push(F.onSnapshot(qy,s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));render()},fail));
+    if(admin)sub(F.collection(db,'commandes'),a=>ALL=a);
+    sub(F.query(F.collection(db,'commandes'),F.where('acheteurUid','==',u.uid)),a=>BUY=a);
+    sub(F.query(F.collection(db,'commandes'),F.where('vendeurUid','==',u.uid)),a=>SALES=a);
   }
+  ready=true;render();
+}
+
+function authSheet(){
+  const up=authMode==='up';
+  openSheet('<h2>'+(up?'Créer un compte':'Se connecter')+'</h2><p class="muted" style="margin:0 0 14px">'+(up?'Un compte permet d’acheter et de vendre.':'Entrez votre email et votre mot de passe.')+'</p>'+
+    (up?'<div class="field"><label for="a-nom">Nom de votre boutique ou votre nom</label><input id="a-nom" autocomplete="organization"></div>':'')+
+    '<div class="field"><label for="a-mail">Email</label><input id="a-mail" type="email" autocomplete="email" inputmode="email"></div>'+
+    '<div class="field"><label for="a-pass">Mot de passe (6 caractères minimum)</label><input id="a-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'"></div>'+
+    '<div id="a-err" class="err" role="alert" hidden></div>'+
+    '<button class="btn full" data-act="doauth" id="a-go">'+(up?'Créer mon compte':'Me connecter')+'</button>'+
+    '<button class="btn ghost full" style="margin-top:8px" data-act="swap">'+(up?'J’ai déjà un compte':'Je n’ai pas de compte')+'</button>');
+}
+async function doAuth(){
+  const mail=$('#a-mail').value.trim(),pass=$('#a-pass').value,up=authMode==='up';
+  const err=m=>{const e=$('#a-err');e.textContent=m;e.hidden=false};
+  if(!mail||!pass)return err('Saisissez votre email et votre mot de passe.');
+  if(up&&!$('#a-nom').value.trim())return err('Saisissez le nom de votre boutique ou votre nom.');
+  $('#a-go').disabled=true;
+  try{
+    if(up){const c=await F.createUserWithEmailAndPassword(auth,mail,pass);await F.updateProfile(c.user,{displayName:$('#a-nom').value.trim()})}
+    else await F.signInWithEmailAndPassword(auth,mail,pass);
+    closeSheet();toast(up?'Compte créé':'Connecté');render();
+  }catch(e){$('#a-go').disabled=false;err((FR[e.code]||'Une erreur est survenue.')+' ('+(e.code||'?')+')')}
+}
+const who=()=>user?(user.displayName||user.email):'';
+
+function gridHTML(){
+  const t=q.trim().toLowerCase();
+  const list=P.filter(p=>(cat==='Tous'||p.cat===cat)&&(pays==='Tous'||p.pays===pays)&&(!t||((p.nom||'')+' '+(p.vendeurNom||'')).toLowerCase().includes(t)));
+  if(!P.length)return '<div class="empty">Aucun produit pour le moment. Soyez le premier à vendre !</div>';
+  if(!list.length)return '<div class="empty">Aucun produit ne correspond à votre recherche.</div>';
+  return '<div class="grid">'+list.map(p=>'<button class="item" data-act="open" data-id="'+esc(p.id)+'">'+tile(p)+'<div class="meta"><span class="name">'+esc(p.nom)+'</span><span class="price num">'+money(p.prix,p.cur)+'</span><span class="muted">'+esc(p.vendeurNom)+' · '+esc(p.pays)+'</span></div></button>').join('')+'</div>';
+}
+function renderAcheter(){
+  $('#view').innerHTML=
+    '<input id="q" class="search" type="search" placeholder="Chercher un produit ou un vendeur" value="'+esc(q)+'" autocomplete="off">'+
+    '<div class="filters" role="group" aria-label="Catégories">'+['Tous'].concat(CATS).map(c=>'<button class="chip" data-act="cat" data-id="'+esc(c)+'" aria-pressed="'+(cat===c)+'">'+esc(c)+'</button>').join('')+'</div>'+
+    '<select id="pays" aria-label="Pays du vendeur"><option>Tous</option>'+Object.keys(PAYS).map(p=>'<option'+(pays===p?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'+
+    '<div id="grid">'+gridHTML()+'</div>';
+  $('#q').addEventListener('input',e=>{q=e.target.value;$('#grid').innerHTML=gridHTML()});
+  $('#pays').addEventListener('change',e=>{pays=e.target.value;$('#grid').innerHTML=gridHTML()});
+}
+function productSheet(id){
+  const p=P.find(x=>x.id===id);if(!p)return;sel=id;qty=1;mode=MODES[0];
+  const own=user&&p.vendeurUid===user.uid;
+  openSheet('<div style="border-radius:10px;overflow:hidden;margin-bottom:12px">'+tile(p)+'</div><h2>'+esc(p.nom)+'</h2>'+
+    '<div class="muted" style="margin-bottom:8px">Vendu par '+esc(p.vendeurNom)+' · '+esc(p.pays)+' · '+p.qte+' disponible(s)</div>'+
+    '<p style="margin:0 0 12px">'+esc(p.desc||'')+'</p>'+
+    (own?'<div class="note">C’est votre produit.</div>':
+    '<div class="row" style="margin-bottom:12px"><span class="price num grow" id="tot" style="font-size:22px"></span><div class="qty"><button data-act="qm" aria-label="Retirer un">−</button><b class="num" id="qv">1</b><button data-act="qp" aria-label="Ajouter un">+</button></div></div>'+
+    '<div class="muted" style="margin-bottom:6px">Payer avec</div><div class="filters" style="flex-wrap:wrap;margin-bottom:14px">'+MODES.map((m,i)=>'<button class="chip" data-act="pm" data-id="'+m+'" aria-pressed="'+(i===0)+'">'+m+'</button>').join('')+'</div>'+
+    '<button class="btn full" data-act="order">Commander</button><p class="muted" style="margin:8px 0 0">Le paiement en ligne arrive bientôt : pour l’instant, le vendeur reçoit votre commande et vous contacte.</p>')+
+    '<button class="btn ghost full" style="margin-top:8px" data-act="close">Fermer</button>');
+  if(!own)upd();
+}
+function upd(){const p=P.find(x=>x.id===sel);$('#qv').textContent=qty;$('#tot').textContent=money(p.prix*qty,p.cur)}
+async function order(){
+  if(!user){authMode='in';authSheet();return}
+  const p=P.find(x=>x.id===sel);if(!p)return;
+  const total=p.prix*qty;
+  try{
+    await F.addDoc(F.collection(db,'commandes'),{produitId:p.id,nom:p.nom,vendeurUid:p.vendeurUid,vendeurNom:p.vendeurNom,acheteurUid:user.uid,acheteurNom:who(),acheteurEmail:user.email,
+      qte:qty,total,cur:p.cur,pays:p.pays,mode,rate:COMMISSION,commission:total*COMMISSION/100,statut:'en attente',createdAt:F.serverTimestamp()});
+    closeSheet();toast('Commande envoyée au vendeur');
+  }catch(e){closeSheet();fail(e)}
+}
+
+function renderVendre(){
+  if(!user){$('#view').innerHTML='<div class="card"><h2 style="font-size:19px;margin-bottom:6px">Vendez vos produits</h2><p class="muted" style="margin:0 0 14px">Créez un compte gratuit pour publier vos produits et recevoir des commandes.</p><button class="btn full" data-act="login">Créer un compte ou me connecter</button></div>';return}
+  $('#view').innerHTML=
+    '<div class="card"><h2 style="font-size:19px;margin-bottom:4px">Publier un produit</h2><p class="muted" style="margin:0 0 14px">Vendeur : '+esc(who())+'. Votre produit est visible par tous dès sa publication.</p>'+
+    '<div class="field"><label for="v-pays">Votre pays</label><select id="v-pays">'+Object.keys(PAYS).map(p=>'<option>'+esc(p)+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label for="p-nom">Nom du produit</label><input id="p-nom" placeholder="ex. Pagne wax 6 yards" autocomplete="off"></div>'+
+    '<div class="field"><label for="p-cat">Catégorie</label><select id="p-cat">'+CATS.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'+
+    '<div class="two"><div class="field"><label for="p-prix" id="l-prix">Prix</label><input id="p-prix" inputmode="numeric" placeholder="ex. 12000"></div>'+
+    '<div class="field"><label for="p-qte">Quantité disponible</label><input id="p-qte" inputmode="numeric" placeholder="ex. 20"></div></div>'+
+    '<div class="field"><label for="p-desc">Description</label><textarea id="p-desc" rows="3" placeholder="Matière, taille, particularités"></textarea></div>'+
+    '<div id="v-err" class="err" role="alert" hidden></div><button class="btn full" data-act="publish">Publier le produit</button></div>';
+  const lab=()=>{$('#l-prix').textContent='Prix en '+PAYS[$('#v-pays').value]};
+  $('#v-pays').addEventListener('change',lab);lab();
+}
+async function publish(){
+  const pa=$('#v-pays').value,nom=$('#p-nom').value.trim(),prix=int($('#p-prix').value),qte=int($('#p-qte').value);
+  const err=m=>{const e=$('#v-err');e.textContent=m;e.hidden=false};
+  if(!nom)return err('Saisissez le nom du produit.');
+  if(!prix)return err('Saisissez le prix.');
+  if(!qte)return err('Saisissez la quantité disponible.');
+  try{
+    await F.addDoc(F.collection(db,'produits'),{nom,cat:$('#p-cat').value,prix,pays:pa,cur:PAYS[pa],qte,desc:$('#p-desc').value.trim(),vendeurUid:user.uid,vendeurNom:who(),createdAt:F.serverTimestamp()});
+    toast('Produit publié');tab='acheter';cat='Tous';pays='Tous';q='';render();window.scrollTo(0,0);
+  }catch(e){err((FR[e.code]||'Une erreur est survenue.')+' ('+(e.code||'?')+')')}
+}
+
+function orderHTML(o,vendeurView,com){
+  return '<div class="order"><div class="row"><div class="grow"><b>'+esc(o.nom)+'</b> <span class="muted">× '+o.qte+'</span><div class="muted">'+(vendeurView?'Acheteur : '+esc(o.acheteurNom)+' · '+esc(o.acheteurEmail):'Vendeur : '+esc(o.vendeurNom))+' · '+esc(o.mode)+'</div><div class="muted">'+new Date(ms(o)).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+esc(o.statut)+'</div></div><div style="text-align:right"><b class="num">'+money(o.total,o.cur)+'</b>'+(com?'<div class="muted num" style="color:var(--brand)">+ '+money(o.commission||0,o.cur)+'</div>':'')+'</div></div></div>';
+}
+function renderEspace(){
+  if(!user){$('#view').innerHTML='<div class="card"><h2 style="font-size:19px;margin-bottom:6px">Mon espace</h2><p class="muted" style="margin:0 0 14px">Connectez-vous pour voir vos produits, vos ventes et vos achats.</p><button class="btn full" data-act="login">Créer un compte ou me connecter</button></div>';return}
+  const mine=P.filter(p=>p.vendeurUid===user.uid);
+  const byDate=a=>a.slice().sort((x,y)=>ms(y)-ms(x));
+  let adminHTML='';
+  if(admin){
+    const m0=new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime();
+    const mois=ALL.filter(o=>ms(o)>=m0);
+    const rev=mois.reduce((s,o)=>s+toFcfa(o.commission||0,o.cur),0),vol=mois.reduce((s,o)=>s+toFcfa(o.total,o.cur),0);
+    adminHTML='<div class="hero-stat"><span style="opacity:.9">Votre revenu du mois (commission de '+COMMISSION+' %)</span><b class="num">'+fcfa(rev)+'</b><span style="opacity:.9;font-size:13px">sur '+fcfa(vol)+' de commandes · '+mois.length+' commande(s) · taux de change d’exemple</span></div>'+
+      '<div class="card"><h3 style="font-size:16px;margin-bottom:4px">Toutes les commandes</h3>'+(ALL.length?byDate(ALL).slice(0,30).map(o=>orderHTML(o,true,true)).join(''):'<div class="empty">Aucune commande pour le moment.</div>')+'</div>';
+  }
+  $('#view').innerHTML=
+    (adminHTML)+
+    '<div class="card"><div class="row"><div class="grow"><h2 style="font-size:19px">'+esc(who())+'</h2><div class="muted">'+esc(user.email)+'</div></div><button class="btn ghost sm" data-act="logout">Se déconnecter</button></div></div>'+
+    '<div class="card"><h3 style="font-size:16px;margin-bottom:4px">Mes produits ('+mine.length+')</h3>'+(mine.length?mine.map(p=>'<div class="order"><div class="row"><div class="grow"><b>'+esc(p.nom)+'</b><div class="muted num">'+money(p.prix,p.cur)+' · '+p.qte+' en stock</div></div>'+(pendingDel===p.id?'<button class="btn danger sm" data-act="delok" data-id="'+esc(p.id)+'">Confirmer</button>':'<button class="btn ghost sm" data-act="delask" data-id="'+esc(p.id)+'">Supprimer</button>')+'</div></div>').join(''):'<div class="empty">Vous n’avez pas encore publié de produit.</div>')+'</div>'+
+    '<div class="card"><h3 style="font-size:16px;margin-bottom:4px">Commandes reçues ('+SALES.length+')</h3>'+(SALES.length?byDate(SALES).map(o=>orderHTML(o,true)).join(''):'<div class="empty">Aucune commande reçue.</div>')+'</div>'+
+    '<div class="card"><h3 style="font-size:16px;margin-bottom:4px">Mes achats ('+BUY.length+')</h3>'+(BUY.length?byDate(BUY).map(o=>orderHTML(o,false)).join(''):'<div class="empty">Aucun achat.</div>')+'</div>';
+}
+
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(!ready){$('#view').innerHTML='<div class="empty">Chargement…</div>';return}
+  ({acheter:renderAcheter,vendre:renderVendre,espace:renderEspace})[tab]();
+  if(errMsg)$('#view').insertAdjacentHTML('afterbegin','<div class="err" role="alert">'+esc(errMsg)+'</div>');
+}
+const actions={
+  tab:id=>{tab=id;errMsg='';window.scrollTo(0,0);render()},
+  cat:id=>{cat=id;render()},
+  open:id=>productSheet(id),
+  qm:()=>{if(qty>1){qty--;upd()}},
+  qp:()=>{const p=P.find(x=>x.id===sel);if(qty<p.qte){qty++;upd()}else toast('Stock insuffisant')},
+  pm:(id,el)=>{mode=id;document.querySelectorAll('[data-act="pm"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)))},
+  order:()=>order(),
+  close:()=>closeSheet(),
+  publish:()=>publish(),
+  login:()=>{authMode='up';authSheet()},
+  swap:()=>{authMode=authMode==='up'?'in':'up';authSheet()},
+  doauth:()=>doAuth(),
+  logout:()=>F.signOut(auth).then(()=>{tab='acheter';toast('Déconnecté')}),
+  delask:id=>{pendingDel=id;render()},
+  delok:async id=>{try{await F.deleteDoc(F.doc(db,'produits',id));pendingDel=null;toast('Produit supprimé')}catch(e){fail(e)}}
 };
-$("formConnexion").addEventListener("submit", async e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  try{ await signInWithEmailAndPassword(auth, f.get("email"), f.get("mdp")); }
-  catch(err){ messageAccueil("Email ou mot de passe incorrect."); }
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  if(el.dataset.act==='scrim'){if(e.target===el)closeSheet();return}
+  const f=actions[el.dataset.act];if(f)f(el.dataset.id,el);
 });
-$("creer").onclick = async () => {
-  const f = new FormData($("formConnexion"));
-  if(!f.get("email") || String(f.get("mdp")).length < 6){ messageAccueil("Écris ton email et un mot de passe de 6 caractères minimum."); return; }
-  try{ await createUserWithEmailAndPassword(auth, f.get("email"), f.get("mdp")); }
-  catch(err){ messageAccueil("Compte impossible à créer : email déjà utilisé ou invalide."); }
-};
-$("quitter").onclick = () => signOut(auth);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
-function vue(n){ $("accueil").hidden = n !== "accueil"; $("app").hidden = n !== "app"; $("public").hidden = n !== "public"; window.scrollTo(0, 0); }
-onAuthStateChanged(auth, user => {
-  abonnements.forEach(u => u()); abonnements = [];
-  if(!user){ uid = null; infoB = {}; vue(connexion ? "accueil" : "public"); return; }
-  uid = user.uid; connexion = false; vue("app");
-  getDoc(doc(db, "Boutiques", uid)).then(s => { if(s.exists()) infoB = s.data(); }).catch(() => {});
-  demarrer();
-});
-$("vendre").onclick = () => { connexion = true; vue(uid ? "app" : "accueil"); };
-$("retour").onclick = () => { connexion = false; vue("public"); };
-$("voirBoutique").onclick = () => { vue("public"); chargerPublic(); };
+try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));window.caches&&caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}
 
-/* ---------- Produits et ventes (propres à chaque utilisateur) ---------- */
-let tous = [];
-function dessiner(tout){
-  tous = tout;
-  $("nbProduits").textContent = tout.length;
-  const t = $("chercher").value.trim().toLowerCase();
-  const docs = tout.filter(d => (d.data().nom || "").toLowerCase().includes(t))
-    .sort((a, b) => (a.data().nom || "").localeCompare(b.data().nom || "", "fr"));
-  const zone = $("liste");
-  if(!docs.length){ zone.innerHTML = '<div class="vide">' + (t ? "Aucun résultat." : "Aucun produit. Appuie sur « Ajouter un produit ».") + '</div>'; return; }
-  zone.innerHTML = "";
-  docs.forEach(d => {
-    const p = d.data(), id = d.id;
-    const q = Math.max(1, Math.min(qty[id] || 1, p.quantite || 1));
-    qty[id] = q;
-    const bas = (p.quantite || 0) <= 5;
-    const c = document.createElement("div");
-    c.className = "carte";
-    c.innerHTML = `
-      <div class="haut">
-        <div><p class="nom"></p><div class="meta"></div></div>
-        <div class="prix">${fmt(p.prixVente)} F</div>
-      </div>
-      <div class="stock ${bas ? "bas" : ""}">Stock : ${fmt(p.quantite)} ${p.unite || ""}${bas ? " (presque fini)" : ""}</div>
-      <div class="act"><button data-a="modifier">Modifier</button><button data-a="supprimer">Supprimer</button></div>
-      <div class="vente">
-        <button class="pm" data-a="moins" aria-label="Moins">−</button>
-        <div class="q">${q}</div>
-        <button class="pm" data-a="plus" aria-label="Plus">+</button>
-        <button class="vendre" data-a="vendre" ${p.quantite > 0 ? "" : "disabled"}>Vendre ${fmt(q * p.prixVente)} F</button>
-      </div>`;
-    c.querySelector(".nom").textContent = p.nom || "";
-    c.querySelector(".meta").textContent = [p.categorie, p.fournisseur].filter(Boolean).join(" · ");
-    c.addEventListener("click", e => {
-      const a = e.target.dataset.a; if(!a) return;
-      if(a === "moins") qty[id] = Math.max(1, (qty[id] || 1) - 1);
-      if(a === "plus") qty[id] = Math.min(p.quantite || 1, (qty[id] || 1) + 1);
-      if(a === "vendre") return vendre(id, qty[id] || 1);
-      if(a === "modifier") return ouvrir(p, id);
-      if(a === "supprimer") return supprimer(id, p.nom);
-      dessiner(tous);
-    });
-    zone.appendChild(c);
-  });
-}
-
-function vitrine(id, p){
-  return setDoc(doc(db, "Vitrine", id), { proprietaire: uid, boutique: infoB.nom || "", whatsapp: infoB.whatsapp || "", nom: p.nom || "", prixVente: p.prixVente || 0, unite: p.unite || "", categorie: p.categorie || "", description: p.description || "", quantite: p.quantite || 0 })
-    .catch(e => console.warn("Vitrine non synchronisée", e));
-}
-async function vendre(id, n){
-  try{
-    const ref = doc(db, "Produits", id);
-    let reste, prod;
-    await runTransaction(db, async tx => {
-      const s = await tx.get(ref);
-      const p = s.data();
-      if((p.quantite || 0) < n) throw new Error("Stock insuffisant");
-      tx.update(ref, { quantite: p.quantite - n });
-      reste = p.quantite - n; prod = p;
-      tx.set(doc(collection(db, "Ventes")), {
-        proprietaire: uid, produitId: id, nom: p.nom, quantite: n,
-        prixVente: p.prixVente, prixAchat: p.prixAchat,
-        total: n * p.prixVente, date: serverTimestamp()
-      });
-    });
-    qty[id] = 1;
-    message("Vente enregistrée", "ok");
-    vitrine(id, { ...prod, quantite: reste });
-  }catch(e){ message(e.message || "Erreur : la vente n'a pas été enregistrée", "err"); }
-}
-
-function demarrer(){
-  abonnements.push(onSnapshot(query(collection(db, "Produits"), where("proprietaire", "==", uid)),
-    snap => dessiner(snap.docs),
-    err => { $("liste").innerHTML = '<div class="vide">Impossible de lire les produits. Vérifie la configuration Firebase et les règles Firestore.</div>'; console.error(err); }));
-
-  const debut = new Date(); debut.setHours(0,0,0,0);
-  abonnements.push(onSnapshot(query(collection(db, "Ventes"), where("proprietaire", "==", uid)),
-    snap => {
-      let total = 0, gain = 0;
-      snap.docs.forEach(d => {
-        const v = d.data();
-        const dt = v.date && v.date.toDate ? v.date.toDate() : (d.metadata.hasPendingWrites ? new Date() : null);
-        if(dt && dt >= debut){ total += v.total || 0; gain += ((v.prixVente || 0) - (v.prixAchat || 0)) * (v.quantite || 0); }
-      });
-      $("ventesJour").textContent = fmt(total); $("gainJour").textContent = fmt(gain);
-    }, err => console.error(err)));
-}
-
-const CH = ["nom","prixAchat","prixVente","quantite","unite","categorie","fournisseur","description"];
-function ouvrir(p, id){  const f = $("form"); f.reset();
-  f.categorie.value = "Alimentaire"; f.pid.value = id || "";
-  $("titreP").textContent = id ? "Modifier le produit" : "Nouveau produit";
-  if(p) CH.forEach(k => f[k].value = p[k] ?? "");
-  $("dlg").showModal();
-}
-$("ajouter").onclick = () => ouvrir();
-$("chercher").oninput = () => dessiner(tous);
-$("annuler").onclick = () => $("dlg").close();
-async function supprimer(id, nom){
-  if(!confirm("Supprimer « " + (nom || "ce produit") + " » ?")) return;
-  try{ await deleteDoc(doc(db, "Produits", id)); deleteDoc(doc(db, "Vitrine", id)).catch(() => {}); message("Produit supprimé", "ok"); }
-  catch(e){ message("Erreur : suppression impossible", "err"); }
-}
-$("form").addEventListener("submit", async e => {
-  const f = new FormData(e.target), id = f.get("pid");
-  const d = {
-    nom: f.get("nom").trim(), prixAchat: Number(f.get("prixAchat")), prixVente: Number(f.get("prixVente")),
-    quantite: Number(f.get("quantite")), unite: f.get("unite").trim(), categorie: f.get("categorie").trim(),
-    fournisseur: f.get("fournisseur").trim(), description: f.get("description").trim()
-  };
-  try{
-    let pid = id;
-    if(id) await updateDoc(doc(db, "Produits", id), d);
-    else pid = (await addDoc(collection(db, "Produits"), { ...d, proprietaire: uid, dateAjout: serverTimestamp() })).id;
-    vitrine(pid, d);
-    message(id ? "Produit modifié" : "Produit ajouté", "ok");
-  }catch(err){ message("Erreur : le produit n'a pas été enregistré", "err"); }
-});
-
-/* ---------- Boutique publique ---------- */
-const lien = () => location.origin + location.pathname + "?b=" + uid;
-$("maBoutique").onclick = async () => {
-  $("lienB").textContent = lien();
-  try{ const s = await getDoc(doc(db, "Boutiques", uid)); if(s.exists()){ $("formB").nom.value = s.data().nom || ""; $("formB").whatsapp.value = s.data().whatsapp || ""; } }catch(e){}
-  $("dlgB").showModal();
-};
-$("fermerB").onclick = () => $("dlgB").close();
-$("copier").onclick = async () => { try{ await navigator.clipboard.writeText(lien()); message("Lien copié", "ok"); }catch(e){ message("Copie impossible : sélectionne le lien", "err"); } };
-$("formB").addEventListener("submit", async e => {
-  const f = new FormData(e.target);
-  try{
-    infoB = { nom: f.get("nom").trim(), whatsapp: String(f.get("whatsapp")).replace(/\D/g, "") };
-    await setDoc(doc(db, "Boutiques", uid), infoB);
-    const ps = await getDocs(query(collection(db, "Produits"), where("proprietaire", "==", uid)));
-    await Promise.all(ps.docs.map(d => vitrine(d.id, d.data())));
-    message("Boutique enregistrée", "ok");
-  }catch(err){ message("Boutique non enregistrée : vérifie les règles Firestore (Boutiques)", "err"); }
-});
-try{ panier = JSON.parse(localStorage.getItem("panier") || "{}"); }catch(e){ panier = {}; }
-function majPanier(){
-  $("nbPanier").textContent = Object.values(panier).reduce((t, l) => t + l.n, 0);
-  try{ localStorage.setItem("panier", JSON.stringify(panier)); }catch(e){}
-}
-function dessinerPublic(){
-  const zone = $("pubListe"), t = $("cherchePub").value.trim().toLowerCase();
-  const l = catalogue.filter(p => p.quantite > 0 && (p.nom + " " + (p.categorie || "") + " " + (p.boutique || "")).toLowerCase().includes(t));
-  if(!l.length){ zone.innerHTML = '<div class="vide">Aucun produit disponible.</div>'; return; }
-  zone.innerHTML = "";
-  l.forEach(p => {
-    const c = document.createElement("div"); c.className = "carte";
-    c.innerHTML = '<div class="haut"><div><p class="nom"></p><div class="meta"></div></div><div class="prix"></div></div><div class="stock"></div>';
-    c.querySelector(".nom").textContent = p.nom || "";
-    c.querySelector(".meta").textContent = [p.boutique, p.categorie, p.description].filter(Boolean).join(" · ");
-    c.querySelector(".prix").textContent = fmt(p.prixVente) + " F";
-    c.querySelector(".stock").textContent = "Disponible : " + fmt(p.quantite) + " " + (p.unite || "");
-    const b = document.createElement("button"); b.className = "principal"; b.style.marginTop = "12px"; b.textContent = "Ajouter au panier";
-    b.onclick = () => {
-      const x = panier[p.id] || { p, n: 0 };
-      if(x.n < p.quantite){ x.n++; x.p = p; panier[p.id] = x; majPanier(); }
-      b.textContent = "Ajouté ✓"; setTimeout(() => b.textContent = "Ajouter au panier", 900);
-    };
-    c.appendChild(b); zone.appendChild(c);
-  });
-}
-async function chargerPublic(){
-  try{
-    const q = boutiqueId ? query(collection(db, "Vitrine"), where("proprietaire", "==", boutiqueId)) : query(collection(db, "Vitrine"), limit(300));
-    catalogue = (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() }));
-    if(boutiqueId && catalogue[0] && catalogue[0].boutique){ $("pubNom").textContent = catalogue[0].boutique; document.title = catalogue[0].boutique; }
-    dessinerPublic();
-  }catch(e){ $("pubListe").innerHTML = '<div class="vide">Impossible de charger les produits.</div>'; }
-}
-function ouvrirPanier(){
-  const z = $("panierListe"); z.innerHTML = "";
-  const lignes = Object.entries(panier).filter(([, l]) => l.n > 0), gr = {};
-  lignes.forEach(([id, l]) => (gr[l.p.proprietaire] = gr[l.p.proprietaire] || []).push([id, l]));
-  if(!lignes.length) z.innerHTML = '<div class="vide">Ton panier est vide.</div>';
-  Object.values(gr).forEach(g => {
-    const v = g[0][1].p, h = document.createElement("h3"); h.style.margin = "12px 0 0"; h.textContent = v.boutique || "Vendeur"; z.appendChild(h);
-    let sous = 0; const txt = [];
-    g.forEach(([id, l]) => {
-      sous += l.n * l.p.prixVente; txt.push(l.n + " x " + l.p.nom + " (" + fmt(l.n * l.p.prixVente) + " F)");
-      const r = document.createElement("div"); r.className = "lp";
-      r.innerHTML = '<span></span><span class="q2"><button data-d="-1">−</button><b>' + l.n + '</b><button data-d="1">+</button></span>';
-      r.firstChild.textContent = l.p.nom + " · " + fmt(l.n * l.p.prixVente) + " F";
-      r.onclick = e => {
-        const d = e.target.dataset.d; if(!d) return;
-        l.n = Math.max(0, Math.min(l.p.quantite, l.n + Number(d))); if(!l.n) delete panier[id];
-        majPanier(); ouvrirPanier();
-      };
-      z.appendChild(r);
-    });
-    if(v.whatsapp){
-      const a = document.createElement("a"); a.className = "wa"; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Commander sur WhatsApp · " + fmt(sous) + " F";
-      a.href = "https://wa.me/" + v.whatsapp + "?text=" + encodeURIComponent("Bonjour, je veux commander :\n" + txt.join("\n") + "\nTotal : " + fmt(sous) + " F");
-      z.appendChild(a);
-    }else{ const d = document.createElement("div"); d.className = "meta"; d.textContent = "Ce vendeur n'a pas encore renseigné son WhatsApp."; z.appendChild(d); }
-  });
-  if(!$("dlgPanier").open) $("dlgPanier").showModal();
-}
-$("panierBtn").onclick = ouvrirPanier;
-$("fermerP").onclick = () => $("dlgPanier").close();
-$("viderP").onclick = () => { panier = {}; majPanier(); ouvrirPanier(); };
-$("cherchePub").oninput = dessinerPublic;
-let inst = null;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); inst = e; $("installer").hidden = false; });
-$("installer").onclick = () => inst && inst.prompt();
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-majPanier(); chargerPublic();
+render();init();
 </script>
 </body>
 </html>
